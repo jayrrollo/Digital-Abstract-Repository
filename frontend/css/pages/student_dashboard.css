@@ -1,0 +1,746 @@
+/* =============================================================
+   student_dashboard.css
+   CCT Maroon Glass design system - matches login, home, search
+   ============================================================= */
+
+:root {
+  --apple-bg: #fdf7f7;
+  --apple-card-bg: rgba(255, 255, 255, 0.94);
+  --apple-text: #1d1d1f;
+  --apple-text-secondary: #86868b;
+
+  --apple-maroon: #800000;
+  --apple-maroon-hover: #a01b1b;
+  --apple-maroon-dark: #4a0000;
+
+  --apple-border: #e0cfd0;
+  --apple-shadow: 0 18px 45px rgba(80, 0, 0, 0.20);
+  --hover-shadow: 0 18px 40px rgba(80, 0, 0, 0.28);
+  --border-soft: #C5C5C7;
+}
+
+/* ── Base ──────────────────────────────────────────── */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: linear-gradient(135deg, #fdf7f7 0%, #f4e1e1 100%);
+  font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--apple-text);
+  min-height: 100vh;
+  margin: 0;
+  line-height: 1.5;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(128, 0, 0, 0.10) 0%, transparent 52%),
+    radial-gradient(circle at 80% 20%, rgba(176, 40, 40, 0.10) 0%, transparent 55%),
+    radial-gradient(circle at 40% 40%, rgba(204, 102, 102, 0.10) 0%, transparent 56%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Sticky Glass Navbar ────────────────────────────── */
+.student-navbar {
+  background: var(--apple-card-bg) !important;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow: var(--apple-shadow);
+  max-width: 1140px;
+  margin: 0.75rem auto 0;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+  backdrop-filter: blur(20px);
+}
+
+.student-navbar .navbar-brand {
+  font-weight: 700;
+  color: var(--apple-text) !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-logo {
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  color: var(--apple-text);
+}
+
+.student-navbar .nav-link {
+  color: var(--apple-text) !important;
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.student-navbar .nav-link:hover {
+  background: rgba(128, 0, 0, 0.06);
+}
+
+.student-navbar .nav-link.logout-link {
+  color: var(--apple-maroon) !important;
+}
+
+.student-navbar .nav-link.logout-link:hover {
+  background: rgba(128, 0, 0, 0.08);
+}
+
+/* ── Main Container ─────────────────────────────────── */
+.dashboard-container {
+  max-width: 1140px;
+  margin: 1.5rem auto 2rem;
+  padding: 0 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Filter Card ────────────────────────────────────── */
+.filter-card {
+  background: var(--apple-card-bg);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 1.75rem;
+  box-shadow: var(--apple-shadow);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  margin-bottom: 1.5rem;
+}
+
+/* Heading strip inside filter card */
+.filter-card-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--apple-text-secondary);
+  margin-bottom: 1rem;
+}
+
+/* ── Search Suggestions ──────────────────────────────── */
+.search-wrapper {
+  position: relative;
+}
+
+.search-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 2px solid var(--border-soft);
+  border-top: none;
+  border-radius: 0 0 0.9rem 0.9rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  z-index: 1060;
+  max-height: 320px;
+  overflow-y: auto;
+  display: none;
+}
+
+.search-suggestions.show {
+  display: block;
+}
+
+.search-suggestion-item {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border: none;
+  background: none;
+  text-align: left;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.search-suggestion-item:hover,
+.search-suggestion-item.active {
+  background: #fbeaea;
+}
+
+.search-suggestion-item .suggestion-title {
+  font-weight: 700;
+  color: var(--apple-text);
+}
+
+.search-suggestion-item .suggestion-meta {
+  font-size: 0.78rem;
+  color: var(--apple-text-secondary);
+  margin-top: 1px;
+}
+
+.search-suggestion-item + .search-suggestion-item {
+  border-top: 1px solid #f0e0e0;
+}
+
+/* Search pill (same as search_abstracts.css) */
+.searchbox {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  padding: 0 0.9rem;
+  border: 2px solid var(--border-soft);
+  border-radius: 0.9rem;
+  background: #fff;
+  transition: box-shadow 0.2s;
+}
+
+.searchbox .search-icon {
+  color: #6c757d;
+  margin-right: .5rem;
+  font-size: 1rem;
+}
+
+.searchbox input.form-control {
+  flex: 1 1 auto;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  height: 50px;
+  font-size: 1rem;
+  padding-left: 0;
+  font-family: inherit;
+}
+
+.searchbox:focus-within {
+  box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.15);
+  border-color: var(--apple-maroon);
+}
+
+/* Form selects */
+.form-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--apple-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.35rem;
+}
+
+.form-select {
+  border-radius: 10px;
+  border: 2px solid var(--border-soft);
+  padding: 0.55rem 1rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background-color: #fff;
+}
+
+.form-select:focus {
+  border-color: var(--apple-maroon);
+  box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.15);
+  outline: none;
+}
+
+/* Buttons */
+.btn-outline-campus {
+  color: #111;
+  border: 2px solid var(--border-soft);
+  font-weight: 700;
+  border-radius: 0.9rem;
+  padding: 0.55rem 1.1rem;
+  background: #fff;
+  font-family: inherit;
+  transition: background 0.18s, box-shadow 0.18s;
+}
+
+.btn-outline-campus:hover,
+.btn-outline-campus:focus {
+  background: #f4e1e1;
+  color: var(--apple-maroon-dark);
+  border-color: var(--apple-border);
+  box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.10);
+}
+
+.btn-maroon {
+  background: linear-gradient(135deg, var(--apple-maroon), var(--apple-maroon-hover));
+  color: #fff;
+  border: none;
+  border-radius: 0.9rem;
+  padding: 0.6rem 1.4rem;
+  font-weight: 700;
+  font-family: inherit;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 8px 20px rgba(96, 0, 0, 0.35);
+}
+
+.btn-maroon:hover {
+  background: linear-gradient(135deg, var(--apple-maroon-dark), var(--apple-maroon));
+  box-shadow: 0 10px 26px rgba(64, 0, 0, 0.50);
+  transform: translateY(-1px);
+  color: #fff;
+}
+
+/* ── Results Header ─────────────────────────────────── */
+.results-header {
+  background: var(--apple-card-bg);
+  border-radius: 16px;
+  border: 2px solid var(--border-soft);
+  padding: 18px 22px;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 8px 24px rgba(128, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.results-header h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--apple-maroon-dark);
+  margin: 0;
+}
+
+.stats-badge {
+  background: #fbeaea;
+  color: var(--apple-maroon);
+  border-radius: 999px;
+  padding: 0.3rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* ── Abstract Cards Grid ────────────────────────────── */
+.abstract-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.abstract-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 16px;
+  padding: 1.4rem;
+  box-shadow: 0 10px 28px rgba(128, 0, 0, 0.12);
+  border-left: 4px solid var(--apple-maroon);
+  border-top: 1px solid rgba(255, 255, 255, 0.98);
+  border-right: 1px solid rgba(224, 207, 208, 0.6);
+  border-bottom: 1px solid rgba(224, 207, 208, 0.6);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  animation: cardFadeIn 0.4s ease-out;
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.abstract-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--hover-shadow);
+}
+
+.abstract-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.6rem;
+}
+
+.abstract-year {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--apple-text-secondary);
+}
+
+.abstract-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--apple-text);
+  margin: 0 0 0.8rem;
+  line-height: 1.45;
+}
+
+.abstract-meta {
+  font-size: 0.84rem;
+  color: var(--apple-text-secondary);
+  margin-bottom: 0.3rem;
+}
+
+.abstract-meta strong {
+  color: #555;
+}
+
+.abstract-actions {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.abstract-tags {
+  padding-bottom: 1rem;
+  font-size: 0.78rem;
+  color: var(--apple-maroon);
+  font-weight: 700;
+}
+
+/* Auto-extracted keywords (RAKE) — lighter/neutral styling than the
+   maroon manual tags above, since these are machine-suggested, not
+   coordinator-assigned. */
+.abstract-keywords {
+  padding-bottom: 1rem;
+  font-size: 0.74rem;
+  color: var(--apple-text-secondary, #86868b);
+}
+.abstract-keywords .keyword-chip {
+  display: inline-block;
+  background: #f1e9e2;
+  border: 1px solid #e3d5c6;
+  color: #5c3d1f;
+  padding: 0.12rem 0.5rem;
+  border-radius: 1rem;
+  font-weight: 600;
+  font-size: 0.72rem;
+}
+
+/* SDG icon badges — circular, official UN color per goal, themed
+   FontAwesome icon + small number chip (real UN pictogram artwork isn't
+   reproduced here). Same markup/classes as search_abstracts.css so SDG
+   display looks identical for students and staff. */
+.abstract-sdg { padding-top: 0.15rem; }
+.sdg-icon-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.sdg-icon-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.3rem;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  cursor: default;
+  flex-shrink: 0;
+}
+.sdg-icon-badge__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* View PDF button */
+.btn-view {
+  vertical-align: baseline;
+  background: linear-gradient(135deg, var(--apple-maroon), var(--apple-maroon-hover));
+  color: #fff;
+  border: none;
+  border-radius: 0.6rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  width: 100%;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 6px 16px rgba(96, 0, 0, 0.35);
+  font-family: inherit;
+}
+
+.btn-view:hover {
+  background: linear-gradient(135deg, var(--apple-maroon-dark), var(--apple-maroon));
+  box-shadow: 0 8px 22px rgba(64, 0, 0, 0.50);
+  color: #fff;
+}
+
+.btn-view:disabled {
+  background: #e5e5ea;
+  color: var(--apple-text-secondary);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ── Two-button layout (Abstract + Manuscript) ─────── */
+.btn-group-flex {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-group-flex .btn-view {
+  width: auto;
+}
+
+.btn-view-abs {
+  flex: 1;
+}
+
+.btn-view-man {
+  flex: 1;
+  background: linear-gradient(135deg, #5a3e2b, #7a5a3e);
+  box-shadow: 0 6px 16px rgba(90, 62, 43, 0.35);
+}
+
+.btn-view-man:hover {
+  background: linear-gradient(135deg, #3d2b1e, #5a3e2b);
+  box-shadow: 0 8px 22px rgba(60, 40, 28, 0.50);
+  color: #fff;
+}
+
+/* Status badges */
+.badge-status {
+  font-size: 0.72rem;
+  padding: 0.3em 0.65em;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+/* ── Empty State ────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: var(--apple-card-bg);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow: var(--apple-shadow);
+  grid-column: 1 / -1;
+}
+
+.empty-state-icon {
+  font-size: 3rem;
+  color: #e4d0d0;
+  margin-bottom: 1rem;
+}
+
+/* ── Pagination ───────────────────────────────────────── */
+.pagination-nav {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pagination-list {
+  display: flex;
+  gap: 0.35rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pagination-item.disabled .pagination-link {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.pagination-item.active .pagination-link {
+  background: var(--apple-maroon);
+  color: #fff;
+  border-color: var(--apple-maroon);
+}
+
+.pagination-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 0.5rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--apple-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.pagination-link:hover {
+  background: #fbeaea;
+  border-color: var(--apple-maroon);
+  color: var(--apple-maroon-dark);
+}
+
+.pagination-info {
+  font-size: 0.78rem;
+  color: var(--apple-text-secondary);
+  font-weight: 600;
+}
+
+/* Global Theme Overrides for Bootstrap Primary */
+.text-primary {
+  color: #800000 !important;
+}
+
+.bg-primary {
+  background-color: #800000 !important;
+}
+
+.border-primary {
+  border-color: #800000 !important;
+}
+
+.btn-primary {
+  background-color: #800000 !important;
+  border-color: #800000 !important;
+  color: #fff !important;
+}
+
+.btn-primary:hover {
+  background-color: #a01b1b !important;
+  border-color: #a01b1b !important;
+}
+
+.btn-outline-primary {
+  color: #800000 !important;
+  border-color: #800000 !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: #800000 !important;
+  color: #ffffff !important;
+}
+
+.badge-primary {
+  background-color: #800000 !important;
+}
+
+.border-left-primary {
+  border-left-color: #800000 !important;
+}
+
+/* ── PDF Modal ──────────────────────────────────────── */
+.modal-content {
+  border-radius: 20px;
+  border: none;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.modal-dialog-scrollable .modal-body {
+  max-height: 82vh;
+  overflow-y: auto;
+}
+
+.pdf-modal-header {
+  background: linear-gradient(135deg, var(--apple-maroon), var(--apple-maroon-hover));
+  color: #fff;
+  border-bottom: none;
+  padding: 1rem 1.5rem;
+  flex-shrink: 0;
+}
+
+.pdf-modal-header .btn-close {
+  filter: invert(1);
+  opacity: 0.85;
+}
+
+#pdfCanvas {
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+#pdfLoading {
+  flex-shrink: 0;
+}
+
+/* ── PDF Modal Footer / Pagination ─────────────────── */
+.pdf-modal-footer {
+  background: #f8f0f0;
+  border-top: 1px solid var(--apple-border);
+  padding: 0.6rem 1.25rem;
+  flex-shrink: 0;
+}
+
+.pdf-page-info {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--apple-text-secondary);
+}
+
+.btn-pdf-nav {
+  background: #fff;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  color: var(--apple-maroon);
+  font-weight: 700;
+  padding: 0.3rem 0.7rem;
+  transition: background 0.15s;
+}
+
+.btn-pdf-nav:hover:not(:disabled) {
+  background: #fbeaea;
+  color: var(--apple-maroon-dark);
+}
+
+.btn-pdf-nav:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  .student-navbar {
+    border-radius: 0;
+    margin: 0;
+    max-width: 100%;
+  }
+
+  .filter-card {
+    border-radius: 16px;
+    padding: 1.25rem;
+  }
+
+  .abstract-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .results-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+/* ── Find an Adviser module ─────────────────────────── */
+.student-navbar .nav-link.active-page {
+  background: rgba(128, 0, 0, 0.09);
+  color: var(--apple-maroon) !important;
+}
+
+.abstract-meta .adviser-link {
+  color: var(--apple-maroon);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.abstract-meta .adviser-link:hover {
+  text-decoration: underline;
+}

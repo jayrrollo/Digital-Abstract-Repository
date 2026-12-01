@@ -1,0 +1,48 @@
+/* css/pages/activity_logs.shared.css */
+/* Shared styling used by BOTH coor/head activity logs pages */
+
+.card-header .nav-tabs.card-header-tabs {
+  margin-bottom: -0.75rem;
+}
+
+.table thead th {
+  white-space: nowrap;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+.pagination .page-link {
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  .table-responsive table thead {
+    display: none;
+  }
+  .table-responsive table tbody tr {
+    display: block;
+    margin-bottom: 12px;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .table-responsive table tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 0 !important;
+    border-top: 1px solid #f1f3f5 !important;
+  }
+  .table-responsive table tbody td:first-child {
+    border-top: 0 !important;
+  }
+  .table-responsive table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #495057;
+    flex: 0 0 120px;
+  }
+}

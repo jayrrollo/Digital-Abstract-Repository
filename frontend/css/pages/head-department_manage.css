@@ -1,0 +1,66 @@
+/* Natural page scroll — no viewport lock */
+html, body { height: auto; }
+#mainContentScroll { padding-bottom: 1rem; }
+
+/* Table + layout tweaks */
+.table-sm td,
+.table-sm th {
+  padding: .45rem .5rem;
+}
+
+.table-compact {
+  font-size: .92rem;
+}
+
+.table thead th,
+.table td {
+  vertical-align: middle;
+}
+
+.actions-col {
+  width: 130px;
+}
+
+.tools .custom-select {
+  height: calc(1.8125rem + 2px);
+  padding-top: .175rem;
+  padding-bottom: .175rem;
+}
+
+/* Master–detail rows */
+tr.details-row td {
+  background: #fbfbfd;
+  border-top: none;
+}
+
+.collapse-inner {
+  border-top: 1px dashed #e9ecef;
+}
+
+.btn-toggle {
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-toggle i {
+  transition: transform .2s;
+}
+
+.btn-toggle[aria-expanded="true"] i {
+  transform: rotate(180deg);
+}
+
+/* Inner table compact */
+.inner-table.table-sm td,
+.inner-table.table-sm th {
+  padding: .35rem .5rem;
+}
+
+/* Small badge for program counts */
+.badge-soft {
+  background: #eef2ff;
+  color: #3b5bdb;
+}

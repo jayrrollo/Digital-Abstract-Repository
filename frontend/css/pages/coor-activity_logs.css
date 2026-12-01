@@ -1,0 +1,96 @@
+/* css/pages/coor-activity_logs.css */
+
+/* Natural page scroll — no viewport lock */
+html, body { height: auto; }
+#mainContentScroll { padding-bottom: 1rem; }
+
+/* Match table/controls feel from coor-manage_research.php */
+.table td.text-center,
+.table th.text-center {
+  vertical-align: middle !important;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+.table thead th {
+  white-space: nowrap;
+}
+
+.badge {
+  font-weight: 600;
+}
+
+/* Make long details wrap nicely */
+td[data-label="Details"] {
+  word-break: break-word;
+}
+
+/* Tabs/header spacing */
+.card-header .nav-tabs.card-header-tabs {
+  margin-bottom: -0.75rem;
+}
+
+/* Pagination */
+.pagination .page-link {
+  user-select: none;
+}
+
+/* Keep input group width behavior consistent */
+#filterFormR .form-control {
+  min-width: 160px;
+}
+
+@media (min-width: 576px) {
+  #filterFormR .input-group {
+    flex: 1 1 380px;
+  }
+}
+
+/* ---------- Mobile-first responsive cards for tables ---------- */
+@media (max-width: 768px) {
+  .table-responsive table thead {
+    display: none;
+  }
+
+  .table-responsive table tbody tr {
+    display: block;
+    margin-bottom: 12px;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .table-responsive table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px !important;
+    border: 0 !important;
+    border-top: 1px solid #f1f3f5 !important;
+  }
+
+  .table-responsive table tbody td:first-child {
+    border-top: 0 !important;
+  }
+
+  .table-responsive table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #495057;
+    margin-right: 0.75rem;
+    flex: 0 0 120px;
+  }
+
+  /* Ensure centered cells stay centered in mobile card layout */
+  .table-responsive table tbody td.text-center {
+    justify-content: center;
+  }
+
+  /* Tighten widths on small screens */
+  .card .table {
+    font-size: 0.95rem;
+  }
+}

@@ -1,0 +1,36 @@
+/* adviser_management.css — Adviser Profiles (staff) */
+
+.adviser-mgmt .adviser-table td,
+.adviser-mgmt .adviser-table th {
+  vertical-align: middle;
+}
+
+.adviser-mgmt .adviser-table td:nth-child(4) {
+  min-width: 260px;
+}
+
+.spec-chip {
+  display: inline-block;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  padding: 0.2rem 0.55rem;
+  margin: 0 0.25rem 0.25rem 0;
+  border-radius: 999px;
+  border: 1px solid #d1d3e2;
+  background: #f8f9fc;
+  color: #3a3b45;
+  white-space: nowrap;
+}
+
+.spec-chip.spec-verified {
+  border-color: #1cc88a;
+  background: #e8f9f1;
+  color: #13855c;
+  font-weight: 600;
+}
+
+.spec-chip.spec-derived {
+  border-color: #c9cbe0;
+  background: #f4f5fb;
+  color: #4e5068;
+}

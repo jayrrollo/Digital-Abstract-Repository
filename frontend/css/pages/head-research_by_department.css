@@ -1,0 +1,152 @@
+/* cards & controls */
+.card {
+  border: none;
+  border-radius: 0.5rem;
+}
+
+.card-header {
+  border-bottom: 1px solid #e3e6f0;
+  background-color: #f8f9fc;
+}
+
+.table thead th,
+.thead-light th {
+  font-weight: 700;
+  color: #5a5c69;
+  background-color: #f8f9fc;
+  border-top: none;
+  font-size: 0.95rem;
+}
+
+.btn {
+  border-radius: 0.35rem;
+}
+
+.text-success { color: #1cc88a !important; }
+.text-warning { color: #f6c23e !important; }
+.text-info    { color: #36b9cc !important; }
+
+.fw-bold {
+  font-weight: 600 !important;
+}
+
+.badge-light {
+  background: #fff;
+}
+
+/* Equal, consistent action buttons */
+.btn-doc {
+  width: 140px;
+  text-align: center;
+}
+
+.badge.btn-doc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Two-up on very small screens; allow natural width */
+@media (max-width: 575.98px) {
+  .btn-doc {
+    flex: 1 1 48%;
+    width: auto;
+    min-width: unset;
+  }
+}
+
+/* ---------- Mobile-first table-to-card transform ---------- */
+@media (max-width: 767.98px) {
+  .responsive-table thead {
+    display: none;
+  }
+
+  .responsive-table,
+  .responsive-table tbody,
+  .responsive-table tr,
+  .responsive-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .responsive-table tr.row-card {
+    margin-bottom: .75rem;
+    border: 1px solid #e3e6f0;
+    border-radius: .5rem;
+    padding: .5rem .5rem 0 .5rem;
+    box-shadow: 0 0.25rem 0.5rem rgba(0,0,0,.02);
+  }
+
+  .responsive-table td {
+    border: none !important;
+    border-bottom: 1px solid #f1f3f5 !important;
+    padding: .5rem .25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .responsive-table td:last-child {
+    border-bottom: none !important;
+    padding-bottom: .75rem;
+  }
+
+  .responsive-table td::before {
+    content: attr(data-label);
+    flex: 0 0 40%;
+    max-width: 46%;
+    color: #6c757d;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-right: .75rem;
+  }
+
+  .responsive-table td > *:not(.btn):not(.badge) {
+    flex: 1 1 54%;
+  }
+}
+
+/* Slight spacing tweaks for compact screens */
+@media (max-width: 991.98px) {
+  .form-inline {
+    width: 100%;
+    margin-top: .5rem;
+  }
+}
+
+/* Buttons in the filter form: stack & spacing on phones */
+#filterForm .btn-responsive + .btn-responsive {
+  margin-left: .5rem;
+}
+
+@media (max-width: 576px) {
+  #filterForm .btn-responsive {
+    width: 100%;
+  }
+  #filterForm .btn-responsive + .btn-responsive {
+    margin-left: 0 !important;
+    margin-top: .5rem;
+  }
+}
+
+/* ----- Freeze outer, scroll inner (page-level only) ----- */
+/* Natural page scroll — no viewport lock */
+html, body { height: auto; }
+#mainContentScroll { padding-bottom: 1rem; }
+
+/* ✅ FIX: Keep top navbar/dropdowns above content BUT BELOW Bootstrap modals */
+.navbar.topbar,
+.topbar,
+.navbar {
+  position: relative;
+  z-index: 1030; /* below modal-backdrop (1040) */
+}
+
+.topbar .dropdown-menu,
+.dropdown-menu {
+  z-index: 1031;
+}
+
+/* ✅ Safety: always keep modal + backdrop above everything */
+.modal-backdrop { z-index: 1040 !important; }
+.modal          { z-index: 1050 !important; }

@@ -1,0 +1,46 @@
+/* Natural page scroll — no viewport lock */
+html, body { height: auto; }
+#mainContentScroll { padding-bottom: 1rem; }
+
+/* Corporate styling for Database Management page */
+
+.card {
+  border-radius: 0.5rem;
+}
+
+.card-header {
+  border-radius: 0.5rem 0.5rem 0 0 !important;
+}
+
+.btn {
+  border-radius: 0.3rem;
+  font-weight: 500;
+}
+
+.table th {
+  border-top: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.custom-file-label::after {
+  content: "Browse";
+}
+
+/* Responsive tweaks */
+@media (max-width: 767.98px) {
+  .card-body .row .col-md-6:first-child {
+    margin-bottom: 1rem;
+  }
+
+  .card-body .d-flex.justify-content-md-end {
+    flex-direction: column;
+  }
+
+  .card-body .custom-file {
+    margin-bottom: 1rem;
+    max-width: 100% !important;
+  }
+}

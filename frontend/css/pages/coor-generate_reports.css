@@ -1,0 +1,86 @@
+/* Natural page scroll — no viewport lock */
+html, body { height: auto; }
+#mainContentScroll { padding-bottom: 1rem; }
+
+/* Card & table styling */
+.card {
+  border: none;
+  border-radius: 0.5rem;
+}
+
+.card-header {
+  border-bottom: 1px solid #e3e6f0;
+  background-color: #f8f9fc;
+}
+
+.border-left-primary { border-left: 0.25rem solid #800000 !important; }
+.border-left-success { border-left: 0.25rem solid #1cc88a !important; }
+.border-left-warning { border-left: 0.25rem solid #f6c23e !important; }
+.border-left-info    { border-left: 0.25rem solid #36b9cc !important; }
+
+.table thead th,
+.thead-light th {
+  font-weight: 700;
+  color: #5a5c69;
+  background-color: #f8f9fc;
+  border-top: none;
+  font-size: 0.95rem;
+}
+
+/* Form & buttons */
+.btn {
+  border-radius: 0.35rem;
+}
+
+.form-control {
+  border-radius: 0.35rem;
+  border: 1px solid #d1d3e2;
+}
+
+.form-control:focus {
+  border-color: #b08c8c;
+  box-shadow: 0 0 0 0.2rem rgba(128,0,0,0.15);
+}
+
+/* Text helpers (override if needed) */
+.text-success { color:#1cc88a !important; }
+.text-warning { color:#f6c23e !important; }
+.text-info    { color:#36b9cc !important; }
+.text-primary { color:#800000 !important; }
+.text-danger  { color:#e74a3b !important; }
+
+.fw-bold {
+  font-weight: 600 !important;
+}
+
+.badge-light {
+  background:#fff;
+  border:1px solid #e3e6f0;
+}
+
+/* --- FIX: Keep topbar above page content BUT BELOW Bootstrap modals --- */
+/* Bootstrap 4 z-index:
+   dropdown ~1000, fixed/sticky ~1030, modal-backdrop 1040, modal 1050 */
+.navbar.topbar,
+.topbar {
+  position: relative;
+  z-index: 1030; /* ✅ below modal-backdrop (1040) */
+}
+
+.topbar .dropdown-menu {
+  z-index: 1031; /* ✅ still above content, still below modals */
+}
+
+/* Extra safety so modals always win */
+.modal-backdrop { z-index: 1040 !important; }
+.modal          { z-index: 1050 !important; }
+
+/* Ensure page content sits below the header so clicks pass through */
+.container-fluid,
+.card,
+.card-header,
+.card-body,
+.table-responsive {
+  position: relative;
+  z-index: 1;
+}

@@ -1,0 +1,289 @@
+/* Natural page scroll — no viewport lock */
+html, body { height: auto; }
+#mainContentScroll { padding-bottom: 1rem; }
+
+
+/* ===== Layout & responsiveness ===== */
+#filterForm .form-control {
+  min-width: 160px;
+}
+
+@media (min-width: 576px) {
+  #filterForm .input-group {
+    flex: 1 1 380px;
+  }
+}
+
+.table td.text-center,
+.table th.text-center {
+  vertical-align: middle !important;
+}
+
+/* Keep the pills from shifting layout */
+.table-tabs .nav-link {
+  min-width: 120px;
+  text-align: center;
+}
+
+/* ===== Stable table layout (prevents column jitter) ===== */
+.table-stable {
+  table-layout: fixed;
+}
+
+.table-stable thead th,
+.table-stable tbody td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Column widths (desktop) */
+.col-title   { width: 28%; }
+.col-authors { width: 22%; }
+.col-year    { width: 7.5rem; }
+.col-adviser { width: 18%; }
+.col-abs     { width: 6rem; }
+.col-man     { width: 7rem; }
+.col-status  { width: 8.5rem; }
+.col-actions { width: 8.5rem; }
+
+/* Mobile tweaks */
+@media (max-width: 768px) {
+  .col-title   { width: 42%; }
+  .col-authors { width: 28%; }
+  .col-adviser { width: 0; display: none; }
+  .col-year    { width: 5.5rem; }
+  .col-status  { width: 7.5rem; }
+  .col-actions { width: 6.75rem; }
+}
+
+/* Status badge - fixed width so it never changes column width */
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 6.5rem;
+  padding: .45rem .5rem;
+  font-weight: 600;
+}
+
+/* PDF icon buttons - fixed size for stability */
+.btn-icon {
+  width: 38px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Manage button - consistent width on desktop, compact on mobile */
+.btn-wide {
+  min-width: 112px;
+}
+
+@media (max-width: 575.98px) {
+  .btn-wide {
+    min-width: 0;
+    padding: .375rem .5rem;
+  }
+  .btn-wide .btn-text {
+    display: none;
+  }
+}
+
+/* tags modal styles */
+.modal-tabs-container {
+  background-color: #f8f9fa;
+  padding: 0 1.5rem;
+}
+
+.nav-tabs .nav-link {
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: #6c757d;
+  padding: 1rem 0.5rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.nav-tabs .nav-link.active {
+  color: #800000;
+  background: transparent;
+  border-bottom: 3px solid #800000;
+}
+
+.nav-tabs .nav-link:hover:not(.active) {
+  color: #800000;
+  border-bottom: 3px solid rgba(128,0,0,.3);
+}
+
+.tag-cloud {
+  max-height: 150px;
+  overflow-y: auto;
+  padding: 10px;
+  background-color: #f8f9fa;
+  border-radius: 5px;
+  border: 1px solid #e3e6f0;
+}
+
+.tag-badge {
+  font-size: .85rem;
+  transition: all .2s;
+}
+
+.tag-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,.1);
+}
+
+/* Manage Modal core styles */
+.modal-content {
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.22);
+  border: none;
+  overflow: hidden;
+}
+
+.modal-header {
+  border-radius: 12px 12px 0 0;
+  padding: 1.2rem 1.5rem;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.modal-footer {
+  border-radius: 0 0 12px 12px;
+  padding: 1rem 1.5rem;
+}
+
+/* Ensure nothing overlays interactive form controls */
+.form-step,
+.form-group,
+select.custom-select {
+  position: relative;
+  z-index: 2;
+}
+
+/* Progress Steps */
+.form-progress {
+  padding: 0 1rem;
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.step-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+  background: #e9ecef;
+  color: #6c757d;
+  transition: all 0.3s;
+}
+
+.progress-step.active .step-circle {
+  background: #800000;
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(128,0,0,.2);
+}
+
+.step-label {
+  font-weight: 500;
+  color: #6c757d;
+}
+
+.progress-step.active .step-label {
+  color: #800000;
+  font-weight: 600;
+}
+
+/* File Upload Cards */
+.file-upload-card {
+  border: 2px dashed #e3e6f0;
+  transition: all .3s;
+  height: 100%;
+  overflow: hidden;
+}
+
+.file-upload-card:hover {
+  border-color: #800000;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.file-upload-icon {
+  opacity:.7;
+}
+
+.file-preview {
+  background:#f8f9fc;
+  border-radius:6px;
+  padding:.5rem;
+  max-width: 100%;
+}
+
+.preview-container {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.preview-container .file-name {
+  flex: 1 1 auto;
+  min-width: 0;            /* allow flex item to shrink */
+  overflow: hidden;
+  text-overflow: ellipsis;  /* truncate long filenames */
+  white-space: nowrap;
+}
+
+.preview-container .btn {
+  flex: 0 0 auto;
+}
+
+/* Truncate long chosen-file labels as well */
+.custom-file-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Inputs & buttons */
+input.form-control,
+textarea.form-control {
+  border-radius: 6px;
+  border: 1px solid #d1d3e2;
+  padding: .75rem;
+}
+
+select.form-control,
+.custom-select {
+  border-radius: 6px;
+  border: 1px solid #d1d3e2;
+  padding: .375rem .75rem;
+  height: calc(1.5em + .75rem + 2px);
+  line-height: 1.5;
+}
+
+.form-control:focus,
+.custom-select:focus {
+  border-color: #800000;
+  box-shadow: 0 0 0 .2rem rgba(128,0,0,.15);
+}
+
+.btn {
+  border-radius: 6px;
+  padding: .5rem 1rem;
+  font-weight: 600;
+}

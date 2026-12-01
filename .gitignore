@@ -1,0 +1,42 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+/frontend/vendor/
+/node_modules/
+
+# Logs
+*.log
+/logs/
+
+# Cache and temporary files
+/cache/
+/tmp/
+/temp/
+*.tmp
+
+# Database files and backups
+*.db
+*.bak
+*.dump
+
+# Build artifacts
+/dist/
+/build/
+
+#Upload folder/files
+uploads/
+/uploads/
+*.pdf
+
+# Old code snapshots
+/_backup/
+
+# Database dumps/backups (contain user data)
+/backend/db_backup_and_restore/
+/backend/database/Dump*.sql
+
+# One-time scripts
+/reorganize*

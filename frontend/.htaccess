@@ -1,0 +1,47 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /digital-repository/
+
+# -----------------------------
+# 0) Default page: /digital-repository/ -> home.php
+# -----------------------------
+RewriteRule ^$ home.php [L]
+
+# -----------------------------
+# 1) Block direct access to sensitive folders and debug assets
+# (PHP can still INCLUDE/REQUIRE these; users just can't open them via URL)
+# -----------------------------
+RewriteRule ^(includes|libs|templates|db_backup_and_restore)/ - [F,L]
+RewriteRule ^js/demo/ - [F,L]
+
+# -----------------------------
+# 2) Redirect /digital-repository/page.php -> /digital-repository/page  (hide .php)
+# -----------------------------
+RewriteCond %{THE_REQUEST} \s/+digital-repository/([^\s?]+)\.php[\s?] [NC]
+RewriteRule ^ %1 [R=301,L]
+
+# -----------------------------
+# 3) If user requests /digital-repository/page and page.php exists, load it
+# (skip rewriting if it’s a real file/folder like /digital-repository/css/ or /digital-repository/vendor/)
+# -----------------------------
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+?)/?$ $1.php [L]
+</IfModule>
+
+# -----------------------------
+# 4) Block sensitive files and debug endpoints
+# -----------------------------
+<FilesMatch "\.(env|ini|log|sql|bak|old|swp)$">
+  Require all denied
+</FilesMatch>
+
+# Block debug/test endpoints
+<FilesMatch "^(test_mail|\.env)\.php$">
+  Require all denied
+</FilesMatch>

@@ -1,0 +1,101 @@
+/* ===============================
+   Dashboard Page Styles
+   File: css/pages/dashboard.css
+   =============================== */
+
+/* Maroon gradient page header (school theme) */
+.page-header {
+  /* from darker maroon to slightly lighter maroon */
+  background: linear-gradient(to right, #5b0000, #9b1c1c);
+  color: #fff;
+  border-radius: .5rem;
+  padding: 1.5rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+
+  /* Ensure consistent visual height regardless of role-specific elements */
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+}
+
+/* Small pill for coordinator's department label */
+.dept-pill {
+  display: inline-block;
+  background: rgba(255, 255, 255, .18);
+  border: 1px solid rgba(255, 255, 255, .25);
+  padding: .35rem .75rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* Flash alert above page header */
+.header-flash {
+  border: 0;
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .08);
+}
+
+/* Card tweaks for dashboard KPIs */
+.card {
+  border: none;
+  border-radius: 0.5rem;
+}
+
+/* Left border colors (SB Admin style) */
+.border-left-primary {
+  border-left: 0.25rem solid #800000 !important;
+}
+.border-left-success {
+  border-left: 0.25rem solid #1cc88a !important;
+}
+.border-left-info {
+  border-left: 0.25rem solid #36b9cc !important;
+}
+.border-left-warning {
+  border-left: 0.25rem solid #f6c23e !important;
+}
+.border-left-secondary {
+  border-left: 0.25rem solid #858796 !important;
+}
+.border-left-dark {
+  border-left: 0.25rem solid #5a5c69 !important;
+}
+
+/* Soft fade for auto-dismiss flash */
+.fade-out {
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+/* ✅ Extra space for wrapped chart labels */
+.chart-area {
+  position: relative;
+  height: 400px;
+  width: 100%;
+}
+
+.chart-area-lg {
+  position: relative;
+  height: 380px;
+  width: 100%;
+}
+
+.chart-area canvas,
+.chart-area-lg canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ===============================
+   ✅ Footer at bottom (same layout behavior as head-data_backup_restore)
+   Freeze navbar/sidebar; scroll only main content
+   =============================== */
+
+/* Natural page scroll — no viewport lock */
+html, body { height: auto; }
+#mainContentScroll { padding-bottom: 1rem; }
+
+/* Footer stays at bottom */
+footer,
+.sticky-footer {
+  flex-shrink: 0;
+}

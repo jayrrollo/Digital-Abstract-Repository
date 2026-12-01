@@ -1,0 +1,281 @@
+.modal-content { border-radius: 20px; border: none; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.22); }
+.form-control-sm.rounded-0 { background-color: #f8f9fa; border-bottom: 1px solid #dee2e6; }
+.form-control-sm.rounded-0:focus { background-color: #fff; border-color: #495057; box-shadow: none; }
+.custom-file-label { border-radius: 0; background-color: #f8f9fa; border-bottom: 1px solid #dee2e6; }
+.text-uppercase { letter-spacing: 0.5px; }
+.profile-thumb { width: 40px; height: 40px; object-fit: cover; border-radius: 50%; }
+.btn-manage { min-width: 100px; }
+.invalid-feedback.d-block { display:block !important; }
+
+.dropdown-menu.menu-wide { min-width: 220px; }
+.dropdown-menu .dropdown-item { cursor: pointer; user-select: none; }
+.dropdown-menu .dropdown-item.item-flex {
+  display: flex; align-items: flex-start; line-height: 1.2;
+}
+.dropdown-menu .dropdown-item.item-flex i {
+  width: 1.25rem; flex: 0 0 1.25rem; text-align: center; margin-right: .5rem;
+}
+.dropdown-menu .dropdown-item.item-flex span {
+  flex: 1 1 auto; white-space: normal; word-break: break-word;
+}
+
+.modal { z-index: 3000; }
+.modal-backdrop { z-index: 2990; }
+
+.navbar, .topbar { position: relative; z-index: 2000; }
+.dropdown-menu { z-index: 2050; }
+
+/* Freeze layout: navbar/sidebar fixed, scroll only main content */
+/* Natural page scroll — no viewport lock */
+html, body { height: auto; }
+#mainContentScroll { padding-bottom: 1rem; }
+
+
+
+@media (max-width: 767.98px) {
+  .responsive-table thead { display: none; }
+  .responsive-table,
+  .responsive-table tbody,
+  .responsive-table tr,
+  .responsive-table td {
+    display: block; width: 100%;
+  }
+  .responsive-table tr.row-card {
+    margin-bottom: .75rem;
+    border: 1px solid #e3e6f0;
+    border-radius: .5rem;
+    padding: .5rem .5rem 0 .5rem;
+    box-shadow: 0 0.25rem 0.5rem rgba(0,0,0,.02);
+    background: #fff;
+  }
+  .responsive-table td {
+    border: none !important;
+    border-bottom: 1px solid #f1f3f5 !important;
+    padding: .5rem .25rem;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .responsive-table td:last-child { border-bottom: none !important; padding-bottom: .75rem; }
+  .responsive-table td::before {
+    content: attr(data-label);
+    flex: 0 0 42%; max-width: 48%;
+    color: #6c757d; font-weight: 600; line-height: 1.35; margin-right: .75rem;
+  }
+  .responsive-table td > *:not(.btn):not(.badge):not(.dropdown) { flex: 1 1 52%; }
+  .responsive-table .dropdown, .responsive-table .btn-manage { width: 100%; }
+  .responsive-table .dropdown-menu { min-width: 100%; }
+}
+
+.font-monospace {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* ====== PROFILE-LIKE DESIGN FOR GENERAL SETTINGS MODAL ====== */
+.head-general-modal .modal-header {
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, #800000, #a01b1b);
+  color: #fff;
+  border-bottom: none;
+}
+.head-general-modal .modal-title {
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+.head-general-modal .modal-body {
+  padding: 1.5rem 1.5rem 1.25rem 1.5rem;
+}
+.head-general-modal .profile-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.head-general-modal .profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #f8f9fa;
+  box-shadow: 0 4px 10px rgba(0,0,0,.1);
+}
+.head-general-modal .profile-info { min-width: 0; }
+.head-general-modal .profile-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: .2rem;
+}
+.head-general-modal .profile-role {
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+.head-general-modal .form-label {
+  font-weight: 600;
+  font-size: .9rem;
+  margin-bottom: .35rem;
+  color: #495057;
+}
+.head-general-modal .form-control {
+  border-radius: 6px;
+  padding: .55rem .75rem;
+  border: 1px solid #e2e8f0;
+  transition: all .2s;
+}
+.head-general-modal .form-control:focus {
+  border-color: #800000;
+  box-shadow: 0 0 0 3px rgba(128,0,0,0.15);
+}
+.head-general-modal .form-control:disabled {
+  background-color: #f8f9fa;
+  color: #6c757d;
+}
+.head-general-modal .avatar-upload {
+  display: flex;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f0f0f0;
+}
+.head-general-modal .avatar-preview {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #f8f9fa;
+  box-shadow: 0 4px 10px rgba(0,0,0,.1);
+  margin-right: 1.25rem;
+}
+.head-general-modal .avatar-controls { flex: 1 1 auto; }
+.head-general-modal .custom-file-label {
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background-color: #f8f9fa;
+}
+.head-general-modal .btn {
+  border-radius: 6px;
+  padding: .45rem 1rem;
+  font-weight: 500;
+  transition: all .2s;
+}
+.head-general-modal .btn-primary {
+  background: #800000;
+  border-color: #800000;
+}
+.head-general-modal .btn-primary:hover {
+  background: #a01b1b;
+  border-color: #a01b1b;
+}
+.head-general-modal .btn-outline-secondary {
+  color: #6c757d;
+  border-color: #6c757d;
+}
+.head-general-modal .btn-outline-secondary:hover {
+  background: #6c757d;
+  color: #fff;
+}
+
+/* Password hints (Change Password tab) */
+.password-hints {
+  border-radius: .5rem;
+  border: 1px dashed #ced4da;
+  background-color: #f8f9fa;
+  padding: .5rem .75rem;
+}
+.password-hints .pw-label {
+  font-size: .8rem;
+  font-weight: 600;
+  margin-bottom: .25rem;
+}
+.password-hints ul {
+  padding-left: 1.1rem;
+}
+.password-hints li {
+  font-size: .8rem;
+}
+.password-hints li.password-ok::before {
+  content: "✔ ";
+}
+.password-hints li.password-ok {
+  color: #28a745;
+}
+
+/* NEW: Strength bar for Change Password tab */
+.password-strength {
+  margin-top: .25rem;
+}
+.password-strength .strength-bar {
+  height: 4px;
+  border-radius: 2px;
+  background-color: #e9ecef;
+  overflow: hidden;
+  margin-bottom: .25rem;
+}
+.password-strength .strength-bar-inner {
+  height: 100%;
+  width: 0;
+  background-color: #e9ecef;
+  transition: width .25s ease, background-color .25s ease;
+}
+.password-strength .strength-text {
+  font-size: .8rem;
+}
+/* =========================
+   Add Account Wizard (Steps 1-2-3)
+   Scoped to #addAccountModal
+   ========================= */
+
+#addAccountModal .form-progress {
+  padding: 0 1rem;
+}
+
+#addAccountModal .progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+#addAccountModal .step-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+  background: #e9ecef;
+  color: #6c757d;
+  transition: 0.3s;
+}
+
+#addAccountModal .progress-step.active .step-circle {
+  background: #800000;
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(128, 0, 0, 0.2);
+}
+
+#addAccountModal .step-label {
+  font-weight: 500;
+  color: #6c757d;
+}
+
+#addAccountModal .progress-step.active .step-label {
+  color: #800000;
+  font-weight: 600;
+}
+
+/* Optional: tighten wizard spacing */
+#addAccountModal .form-step h6 {
+  margin-bottom: .75rem;
+}
+
+/* Optional: Generator / error UI */
+#addAccountModal #genAccountError {
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+#addAccountModal #usernameDuplicateMsg {
+  margin-top: .25rem;
+}
+

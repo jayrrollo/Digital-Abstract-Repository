@@ -1,0 +1,75 @@
+/* css/brand.css - CCT-RDE header brand (see includes/brand.php) */
+.cct-brand {
+  display: flex !important;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  min-width: 0;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.cct-brand__logos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.cct-brand__logo {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+.cct-brand__logo--cct {
+  background: #fff;
+  border-radius: 12px;
+  padding: 3px 4px;
+  box-shadow: 0 4px 12px rgba(80, 0, 0, 0.18);
+}
+.cct-brand__logo--rde {
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(80, 0, 0, 0.18);
+}
+.cct-brand__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.15;
+  min-width: 0;
+}
+.cct-brand__kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a2b3c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cct-brand__title {
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: 0.1px;
+  color: #800000;
+  white-space: nowrap;
+}
+.cct-brand:hover .cct-brand__title { color: #a01b1b; }
+
+/* tablets */
+@media (max-width: 991.98px) {
+  .cct-brand { gap: 10px; }
+  .cct-brand__logo { height: 42px; }
+  .cct-brand__kicker { font-size: 0.6rem; }
+  .cct-brand__title { font-size: 1.08rem; }
+}
+/* phones: hide the subtitle, keep logos and title */
+@media (max-width: 575.98px) {
+  .cct-brand { gap: 8px; }
+  .cct-brand__logos { gap: 6px; }
+  .cct-brand__logo { height: 34px; }
+  .cct-brand__logo--cct { padding: 2px 3px; border-radius: 8px; }
+  .cct-brand__kicker { display: none; }
+  .cct-brand { flex: 1 1 0; max-width: calc(100% - 56px); margin-right: 0; }
+  .cct-brand__title { font-size: 0.92rem; white-space: normal; line-height: 1.2; }
+}

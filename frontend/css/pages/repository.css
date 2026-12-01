@@ -1,0 +1,199 @@
+:root{
+  /* Maroon glass palette (matching login/home) */
+  --apple-bg: #fdf7f7;
+  --apple-card-bg: #fefefe;
+  --apple-text: #1d1d1f;
+  --apple-text-secondary: #86868b;
+
+  --apple-maroon: #800000;
+  --apple-maroon-hover: #a01b1b;
+
+  --apple-border: #e0cfd0;
+  --apple-glass: rgba(255, 255, 255, 0.9);
+  --apple-shadow: 0 18px 45px rgba(80, 0, 0, 0.26);
+
+  /* touch sizing */
+  --dtr-control-h: 80px;         /* min touch height */
+  --dtr-font-lg:   1.45rem;      /* text in the collapsed select */
+  --dtr-label:     1.2rem;       /* label size */
+  --dtr-btn-h:     76px;         /* main button height */
+  --dtr-gap:       1.25rem;      /* vertical gaps */
+}
+
+html, body { height: 100%; }
+
+body {
+  background: var(--apple-bg);
+  font-family: 'Nunito','Segoe UI',Arial,sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  color: var(--apple-text);
+  margin: 0;
+}
+
+/* Maroon gradient + overlay, like login/home */
+.apple-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #fdf7f7 0%, #f4e1e1 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.apple-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(128, 0, 0, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(176, 40, 40, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(204, 102, 102, 0.12) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.portal-container {
+  width: 100%;
+  max-width: 820px;                /* wider for portrait touchscreen */
+  background: var(--apple-glass);
+  border-radius: 20px;
+  padding: 3rem 2.5rem;
+  box-shadow: var(--apple-shadow);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  position: relative;
+  z-index: 1;
+}
+
+.portal-header {
+  border-bottom: 1px solid var(--apple-border);
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+}
+
+.portal-header h1 {
+  color: #4a0000;                  /* maroon title */
+  font-size: 2.1rem;
+  line-height: 1.15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  text-align: center;
+}
+
+.header-logo{
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+.portal-header .lead {
+  color: var(--apple-text-secondary);
+  text-align:center;
+  font-weight: 600;
+}
+
+.portal-header .subline {
+  color:#7a6262;
+  text-align:center;
+  font-size: .95rem;
+}
+
+.dtr-section-title{
+  font-size:1.5rem;
+  margin-bottom: var(--dtr-gap);
+  color:#111;
+}
+
+/* BIG touch-friendly controls (collapsed select) */
+.form-label {
+  font-weight:800;
+  font-size: var(--dtr-label);
+  margin-bottom: .45rem;
+  color:#111;
+}
+
+.form-select.dtr {
+  min-height: var(--dtr-control-h);
+  font-size: var(--dtr-font-lg);
+  padding: 1.05rem 3.2rem 1.05rem 1.2rem;
+  border-radius: .95rem;
+  border: 2px solid var(--apple-border);
+  box-shadow: 0 2px 0 rgba(0,0,0,.02);
+  background-color: rgba(255,255,255,0.96);
+  line-height: 1.4;
+}
+
+.form-select.dtr:focus {
+  border-color:#b08c8c;
+  box-shadow: 0 0 0 .2rem rgba(128,0,0,.16);
+}
+
+/* dropdown list options */
+select.dtr option {
+  padding: 1.05rem 1.4rem;
+  font-size: 1.6rem;
+  line-height: 1.6;
+}
+
+.btn-dark.dtr {
+  min-height: var(--dtr-btn-h);
+  font-size: 1.35rem;
+  font-weight: 800;
+  border-radius: 1rem;
+  letter-spacing: .3px;
+  background: linear-gradient(135deg, var(--apple-maroon), var(--apple-maroon-hover));
+  border-color: transparent;
+}
+
+.btn-dark.dtr:hover {
+  background: linear-gradient(135deg, #4a0000, var(--apple-maroon));
+  border-color: transparent;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(64,0,0,0.55);
+}
+
+.btn-dark.dtr:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(64,0,0,0.40);
+}
+
+/* Monochrome outline button (Back to Home) */
+.btn-outline-campus{
+  color:#111;
+  border:2px solid #C5C5C7;
+  font-weight:700;
+  min-height:64px;
+  font-size:1.15rem;
+  border-radius:.9rem;
+  padding:.8rem 1.25rem;
+  background:#fff;
+}
+
+.btn-outline-campus:hover,
+.btn-outline-campus:focus{
+  background:#E5E5EA;
+  color:#111;
+  border-color:#C5C5C7;
+  box-shadow:0 0 0 .2rem rgba(60,60,67,.15);
+}
+
+/* Space things out for fingers */
+.dtr-field { margin-bottom: 1.25rem; }
+
+@media (max-width: 576px){
+  .portal-container { padding: 2.25rem 1.7rem; }
+  .portal-header h1 { font-size: 1.85rem; }
+}
+
+/* ── Global Bootstrap Primary Overrides ─────────────── */
+.text-primary        { color: #800000 !important; }
+.bg-primary          { background-color: #800000 !important; }
+.border-primary      { border-color: #800000 !important; }
+.btn-primary         { background-color: #800000 !important; border-color: #800000 !important; color: #fff !important; }
+.btn-primary:hover   { background-color: #a01b1b !important; border-color: #a01b1b !important; }
+.btn-outline-primary { color: #800000 !important; border-color: #800000 !important; }
+.btn-outline-primary:hover { background-color: #800000 !important; color: #fff !important; }
+.badge-primary       { background-color: #800000 !important; }

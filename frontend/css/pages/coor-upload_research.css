@@ -1,0 +1,203 @@
+/* coor-upload_research.css - Upload Research (Coordinator) */
+
+/* Natural page scroll — no viewport lock */
+html, body { height: auto; }
+#mainContentScroll { padding-bottom: 1rem; }
+
+/* ===== Table alignment ===== */
+.table td.text-center,
+.table th.text-center {
+  vertical-align: middle !important;
+}
+
+/* ===== Progress Steps ===== */
+.form-progress {
+  padding: 0 1rem;
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.step-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+  background: #e9ecef;
+  color: #6c757d;
+  transition: 0.3s;
+}
+
+.progress-step.active .step-circle {
+  background: #800000;
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(128, 0, 0, 0.2);
+}
+
+.step-label {
+  font-weight: 500;
+  color: #6c757d;
+}
+
+.progress-step.active .step-label {
+  color: #800000;
+  font-weight: 600;
+}
+
+/* ===== File upload cards ===== */
+.file-upload-card {
+  border: 2px dashed #e3e6f0;
+  transition: 0.3s;
+  height: 100%;
+}
+
+.file-upload-card:hover {
+  border-color: #800000;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.file-upload-icon {
+  opacity: 0.7;
+}
+
+.file-preview {
+  background: #f8f9fc;
+  border-radius: 6px;
+  padding: 0.5rem;
+}
+
+.preview-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ===== Tag UI ===== */
+.tag-selector {
+  border: 1px solid #e3e6f0;
+  border-radius: 8px;
+  padding: 1rem;
+  background: #f8f9fc;
+  max-height: 40vh;
+  overflow-y: scroll;
+  scrollbar-width: auto;
+}
+
+.tag-selector::-webkit-scrollbar {
+  width: 6px;
+}
+.tag-selector::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tag-selector::-webkit-scrollbar-thumb {
+  background: #bbb;
+  border-radius: 4px;
+}
+
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-item {
+  display: inline-block;
+}
+
+.tag-check {
+  display: none;
+}
+
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  border: 1px solid #d1d3e2;
+  border-radius: 50rem;
+  color: #6e707e;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 0.9rem;
+  user-select: none;
+}
+
+.tag-pill:hover {
+  border-color: #b7b9cc;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tag-check:checked + .tag-pill {
+  background: #800000;
+  border-color: #800000;
+  color: #fff;
+  box-shadow: 0 0 0 0.2rem rgba(128, 0, 0, 0.2);
+}
+
+.selected-tags-container {
+  min-height: 38px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.selected-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  background: #800000;
+  color: #fff;
+  border-radius: 50rem;
+  font-size: 0.85rem;
+}
+
+.selected-tag .remove-tag {
+  color: #fff;
+  opacity: 0.7;
+  margin-left: 5px;
+  cursor: pointer;
+}
+
+.selected-tag .remove-tag:hover {
+  opacity: 1;
+}
+
+/* ===== Inputs ===== */
+.select2-style {
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d3e2;
+  width: 100%;
+}
+
+.select2-style:focus {
+  border-color: #800000;
+  box-shadow: 0 0 0 0.2rem rgba(128, 0, 0, 0.15);
+}
+
+/* ===== Status badge (match Manage Research) ===== */
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 6.5rem;
+  padding: 0.45rem 0.5rem;
+  font-weight: 600;
+}
+
+/* ===== Header rows control tweak ===== */
+#rowsControls label {
+  margin-right: 0.5rem;
+}

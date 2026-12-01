@@ -1,0 +1,252 @@
+/* student_advisers.css — Find an Adviser (student). Builds on student_dashboard.css. */
+
+.adv-topic-form .form-label {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.adv-topic-form .form-text {
+  font-size: 0.78rem;
+}
+
+.adv-topic-cats {
+  font-size: 0.85rem;
+  color: var(--apple-text-secondary);
+}
+
+.adv-topic-cats .keyword-chip,
+.spec-pill {
+  display: inline-block;
+  background: #f1e9e2;
+  border: 1px solid #e3d5c6;
+  color: #5c3d1f;
+  padding: 0.15rem 0.6rem;
+  border-radius: 1rem;
+  font-weight: 600;
+  font-size: 0.74rem;
+  margin: 0 0.3rem 0.35rem 0;
+  line-height: 1.35;
+}
+
+.spec-pill.is-verified {
+  background: #e7f6ee;
+  border-color: #9fd8b8;
+  color: #146c43;
+}
+
+.spec-count {
+  display: inline-block;
+  min-width: 1.25rem;
+  padding: 0 0.3rem;
+  margin-left: 0.15rem;
+  border-radius: 0.6rem;
+  background: rgba(0, 0, 0, 0.07);
+  text-align: center;
+  font-size: 0.68rem;
+}
+
+/* ── Recommendation results ───────────────────────── */
+.adv-rec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.adv-rec-card {
+  display: flex;
+  gap: 0.9rem;
+  background: #fff;
+  border: 1px solid rgba(224, 207, 208, 0.8);
+  border-left: 4px solid var(--apple-maroon);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+}
+
+.adv-rec-rank {
+  flex: 0 0 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--apple-maroon);
+  color: #fff;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.adv-rec-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.adv-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--apple-text);
+  margin: 0 0 0.15rem;
+}
+
+.adv-sub {
+  font-size: 0.8rem;
+  color: var(--apple-text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.adv-match {
+  text-align: right;
+  line-height: 1;
+}
+
+.adv-match-num {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--apple-maroon);
+}
+
+.adv-match-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--apple-text-secondary);
+}
+
+.adv-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: #f0e4e4;
+  overflow: hidden;
+  margin: 0.25rem 0 0.6rem;
+}
+
+.adv-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--apple-maroon), var(--apple-maroon-hover));
+}
+
+.adv-why {
+  font-size: 0.86rem;
+  margin-bottom: 0.4rem;
+}
+
+.verified-mark {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #146c43;
+  margin-left: 0.2rem;
+}
+
+.adv-similar-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--apple-text-secondary);
+  margin-bottom: 0.2rem;
+}
+
+.adv-similar ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.84rem;
+}
+
+.adv-note {
+  font-size: 0.78rem;
+  color: var(--apple-text-secondary);
+}
+
+/* ── Directory ─────────────────────────────────────── */
+.adv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.adv-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 16px;
+  padding: 1.3rem;
+  box-shadow: 0 10px 28px rgba(128, 0, 0, 0.12);
+  border-left: 4px solid var(--apple-maroon);
+  border-top: 1px solid rgba(255, 255, 255, 0.98);
+  border-right: 1px solid rgba(224, 207, 208, 0.6);
+  border-bottom: 1px solid rgba(224, 207, 208, 0.6);
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 90px;
+}
+
+.adv-card-focus {
+  box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.35), 0 14px 32px rgba(128, 0, 0, 0.2);
+}
+
+.adv-specs {
+  margin: 0.2rem 0 0.8rem;
+}
+
+.adv-study-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  font-size: 0.84rem;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.adv-study-list li {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid rgba(224, 207, 208, 0.6);
+}
+
+.adv-study-year {
+  flex: 0 0 auto;
+  font-weight: 700;
+  color: var(--apple-maroon);
+}
+
+.adv-legend {
+  font-size: 0.78rem;
+  color: var(--apple-text-secondary);
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 576px) {
+  .adv-rec-card {
+    padding: 0.85rem;
+    gap: 0.6rem;
+  }
+  .adv-rec-rank {
+    flex-basis: 1.6rem;
+    height: 1.6rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Words each suggested study shares with the student's topic */
+.adv-matched {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.74rem;
+  color: var(--apple-text-secondary);
+}
+.adv-matched-word {
+  display: inline-block;
+  background: #f1e9e2;
+  border: 1px solid #e3d5c6;
+  color: #5c3d1f;
+  padding: 0 0.45rem;
+  border-radius: 1rem;
+  font-weight: 600;
+  margin: 0.1rem 0 0 0.25rem;
+}
+.adv-similar li { margin-bottom: 0.3rem; }
+
+/* Keep anchored sections clear of the sticky navbar */
+#adviser-directory,
+.adv-card { scroll-margin-top: 90px; }

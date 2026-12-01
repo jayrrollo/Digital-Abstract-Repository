@@ -1,0 +1,586 @@
+/* ========================
+   SDG icon badges (abstract cards)
+   Circular icon chips using each SDG's official UN color plus a themed
+   FontAwesome icon and number, since the actual UN pictogram artwork
+   isn't reproduced here. Shared markup/style with student_dashboard.css
+   (same .sdg-icon-row / .sdg-icon-badge classes) so SDG display looks
+   identical across the staff-facing and student-facing pages.
+   ======================== */
+.sdg-icon-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.sdg-icon-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.3rem;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  cursor: default;
+  flex-shrink: 0;
+}
+.sdg-icon-badge__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+:root {
+  /* Maroon glass palette (same family as program selector) */
+  --apple-bg: #fdf7f7;
+  --apple-card-bg: rgba(255, 255, 255, 0.94);
+  --apple-text: #1d1d1f;
+  --apple-text-secondary: #86868b;
+
+  --apple-maroon: #800000;
+  --apple-maroon-hover: #a01b1b;
+
+  --apple-border: #e0cfd0;
+  --apple-shadow: 0 18px 45px rgba(80, 0, 0, 0.26);
+
+  --primary-color: var(--apple-maroon);
+  --secondary-color: #6c757d;
+  --light-bg: var(--apple-bg);
+  --card-shadow: var(--apple-shadow);
+  --hover-shadow: 0 18px 40px rgba(80,0,0,0.32);
+  --border-soft: var(--apple-border);
+}
+
+/* Base layout/background */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: linear-gradient(135deg, #fdf7f7 0%, #f4e1e1 100%);
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--apple-text);
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Radial maroon glow overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(128, 0, 0, 0.12) 0%, transparent 52%),
+    radial-gradient(circle at 80% 20%, rgba(176, 40, 40, 0.12) 0%, transparent 55%),
+    radial-gradient(circle at 40% 40%, rgba(204, 102, 102, 0.12) 0%, transparent 56%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Glass navbar */
+.navbar {
+  background: var(--apple-card-bg) !important;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.98);
+  box-shadow: var(--apple-shadow);
+  max-width: 1080px;
+  margin: 0.75rem auto 0;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+}
+
+.navbar .nav-link,
+.navbar .navbar-brand {
+  color: #111 !important;
+}
+
+/* Make whole brand clearly clickable */
+.navbar-brand-home {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Brand logo & text */
+.brand-logo {
+  display: inline-block;
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+/* Only style the text span, not the back icon */
+.navbar .navbar-brand .brand-text {
+  font-size: 1.15rem;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: .2px;
+  white-space: nowrap;
+}
+
+/* Circular back icon before the logo */
+.brand-back-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid #C5C5C7;
+  background: #fdf7f7;
+  font-size: 0.9rem;
+  color: #4a0000;
+  transition: background-color .15s ease, box-shadow .15s ease, transform .1s ease;
+}
+
+/* Hover / focus feedback so user knows it's interactive */
+.navbar-brand-home:hover .brand-back-icon,
+.navbar-brand-home:focus .brand-back-icon {
+  background: #f4e1e1;
+  box-shadow: 0 0 0 2px rgba(128, 0, 0, 0.15);
+  transform: translateX(-1px);
+}
+
+.navbar-brand-home:hover .brand-text,
+.navbar-brand-home:focus .brand-text {
+  text-decoration: underline;
+}
+
+@media (min-width: 1200px) {
+  .navbar .navbar-brand .brand-text {
+    font-size: 1.2rem;
+  }
+  .brand-logo {
+    height: 38px;
+  }
+}
+
+/* Main glass card container */
+.portal-container {
+  width: 100%;
+  max-width: 1080px;
+  background: var(--apple-card-bg);
+  border-radius: 20px;
+  padding: 1.75rem 2rem 2.5rem;
+  box-shadow: var(--apple-shadow);
+  border: 1px solid rgba(255,255,255,0.98);
+  margin: 1.5rem auto 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 576px) {
+  .navbar {
+    margin-top: 0.75rem;
+    border-radius: 16px;
+  }
+  .portal-container {
+    padding: 1.4rem 1.35rem 2rem;
+  }
+}
+
+/* Breadcrumbs */
+.breadcrumb {
+  background-color: transparent;
+  padding: 0;
+  margin-bottom: 1rem;
+}
+
+.dtr-breadcrumb-nav {
+  --bs-breadcrumb-divider: ' / ';
+}
+
+.breadcrumb-dtr {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.breadcrumb-dtr .breadcrumb-item a {
+  color: var(--apple-maroon);
+  text-decoration: none;
+}
+
+.breadcrumb-dtr .breadcrumb-item a:hover {
+  text-decoration: underline;
+}
+
+/* Page header + stats */
+.page-header {
+  background: rgba(255,255,255,0.9);
+  color: #111;
+  /* grey border like the buttons */
+  border: 2px solid #C5C5C7;
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 10px 30px rgba(128,0,0,.10);
+}
+
+.stats-card {
+  background: #fdf7f7 !important;
+  color: #111 !important;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.stats-number {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.stats-label {
+  font-size: 0.85rem;
+}
+
+/* Search bar & filter row */
+.searchbar-wrap {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  margin-bottom: .75rem;
+  flex-wrap: wrap;
+}
+
+/* SEARCHBOX styled like the outline buttons (pill with grey border) */
+.searchbox {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 220px;
+
+  display: flex;
+  align-items: center;
+  padding: 0 0.9rem;
+
+  border: 2px solid #C5C5C7;
+  border-radius: .9rem;
+  background: #fff;
+}
+
+/* Search icon inside the pill */
+.searchbox .search-icon {
+  color: #6c757d;
+  margin-right: .5rem;
+  font-size: 1rem;
+}
+
+/* Borderless input inside the pill */
+.searchbox input.form-control {
+  flex: 1 1 auto;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+
+  height: 56px;
+  font-size: 1.05rem;
+  padding-left: 0;
+}
+
+/* Keep font size consistent for large search row */
+.search-lg .form-control {
+  font-size: 1.05rem;
+}
+
+/* Focus ring on the whole pill */
+.searchbox:focus-within {
+  box-shadow: 0 0 0 .2rem rgba(60,60,67,.15);
+}
+
+/* Filter dropdown menu */
+.dropdown-menu.filter-menu {
+  min-width: min(92vw, 720px);
+  max-height: 60vh;
+  overflow: auto;
+  box-shadow: var(--hover-shadow);
+  border-radius: 16px;
+}
+
+/* Chips (status + tags) */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .25rem .6rem;
+  border-radius: 999px;
+  background: #fbeaea;
+  color: var(--apple-maroon);
+  font-size: .85rem;
+}
+
+.chip a {
+  text-decoration: none;
+  color: var(--apple-maroon);
+}
+
+.chip .x {
+  font-weight: 700;
+}
+
+/* Abstract cards */
+.abstract-card {
+  background: rgba(255,255,255,0.92);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 10px 28px rgba(128,0,0,0.14);
+  transition: .2s;
+  border-left: 4px solid var(--primary-color);
+}
+
+.abstract-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--hover-shadow);
+}
+
+.abstract-title {
+  font-weight: 650;
+  color: #2b2b2f;
+  margin-bottom: .25rem;
+  line-height: 1.4;
+}
+
+.abstract-meta {
+  color: var(--secondary-color);
+  font-size: .9rem;
+  margin-bottom: .25rem;
+}
+
+/* View button */
+.btn-view {
+  background: linear-gradient(135deg, var(--apple-maroon), var(--apple-maroon-hover));
+  color: #fff;
+  border: none;
+  border-radius: .5rem;
+  padding: .45rem .9rem;
+  font-size: .9rem;
+  font-weight: 600;
+  box-shadow: 0 8px 18px rgba(96,0,0,0.45);
+}
+
+.btn-view:hover {
+  background: linear-gradient(135deg, #4a0000, var(--apple-maroon));
+  box-shadow: 0 10px 24px rgba(64,0,0,0.55);
+}
+
+/* Status badge */
+.status-badge {
+  font-size: .75rem;
+  padding: .35em .65em;
+  border-radius: .375rem;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--secondary-color);
+}
+
+.empty-state-icon {
+  font-size: 3.5rem;
+  color: #e4d0d0;
+  margin-bottom: 1rem;
+}
+
+/* Search highlight */
+.result-highlight {
+  background-color: rgba(255,193,7,.3);
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+/* PDF canvas */
+#pdfCanvas {
+  border: 1px solid #dee2e6;
+  border-radius: .375rem;
+  max-width: 100%;
+}
+
+/* Tag grid inside filter dropdown */
+.tag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: .5rem .75rem;
+}
+
+.tag-grid-wrap {
+  max-height: 300px;
+  overflow: auto;
+  border: 1px solid #e9ecef;
+  border-radius: .75rem;
+  padding: .75rem;
+  background: rgba(255,255,255,0.9);
+}
+
+/* Scrollable abstracts only (header + search stay fixed) */
+.abstracts-scroll-wrapper {
+  height: calc(100vh - 320px);
+  overflow-y: auto;
+  padding-right: .25rem;
+  margin-top: .5rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.abstracts-scroll-wrapper::-webkit-scrollbar {
+  width: 8px;
+}
+.abstracts-scroll-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+.abstracts-scroll-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.18);
+  border-radius: 4px;
+}
+
+@media (max-width: 576px) {
+  .abstracts-scroll-wrapper {
+    height: calc(100vh - 260px);
+  }
+}
+
+/* Outline button style (monochrome style used all around) */
+.btn-outline-campus {
+  color: #111;
+  border: 2px solid #C5C5C7;
+  font-weight: 700;
+  min-height: 48px;
+  font-size: 1rem;
+  border-radius: .9rem;
+  padding: .55rem 1.1rem;
+  background: #fff;
+}
+
+.btn-outline-campus.btn-lg {
+  min-height: 56px;
+  font-size: 1.05rem;
+  padding: .7rem 1.25rem;
+}
+
+.btn-outline-campus:hover,
+.btn-outline-campus:focus {
+  background: #E5E5EA;
+  color: #111;
+  border-color: #C5C5C7;
+  box-shadow: 0 0 0 .2rem rgba(60,60,67,.15);
+}
+
+/* PDF modal tweaks */
+#pdfModal .modal-body {
+  padding: 10px 12px !important;
+}
+
+#pdfModal .pdf-container-wrapper {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#pdfModal .pdf-container-wrapper > .text-center {
+  padding: 6px !important;
+}
+
+/* PDF modal header (maroon glass) */
+.pdf-modal-header {
+  background: linear-gradient(135deg, var(--apple-maroon), var(--apple-maroon-hover));
+  color: #fff;
+  border-bottom: none;
+}
+
+#pdfModalLabel {
+  width: 100%;
+  margin-bottom: 0;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+}
+
+#pdfModalLabel i {
+  color: #ffe5e5;
+}
+
+#pdfModalLabel .js-pdf-title {
+  font-weight: 600;
+}
+
+.pdf-modal-header .btn-close {
+  filter: invert(1);
+  opacity: 0.85;
+}
+
+/* Help + About modal headers — maroon gradient to match PDF modal */
+#helpModal .modal-header,
+#aboutModal .modal-header {
+  background: linear-gradient(135deg, var(--apple-maroon), var(--apple-maroon-hover)) !important;
+  color: #fff !important;
+  border-bottom: none !important;
+}
+
+#helpModal .btn-close,
+#aboutModal .btn-close {
+  filter: invert(1);
+  opacity: 0.85;
+}
+
+.bw-panel {
+  background: #f1f1f1 !important;
+  border-left: 4px solid #cfcfcf !important;
+}
+
+.step-number-bw {
+  width: 32px;
+  height: 32px;
+  background: #111;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.icon-bw {
+  color: #111 !important;
+}
+
+/* Simple sticky footer helper */
+.sticky-footer {
+  padding: 1rem 0;
+}
+
+.sticky-footer .copyright span {
+  font-size: 0.85rem !important; /* Made smaller */
+}
+
+/* Global Theme Overrides for Bootstrap Primary */
+.text-primary { color: #800000 !important; }
+.bg-primary { background-color: #800000 !important; }
+.border-primary { border-color: #800000 !important; }
+.btn-primary {
+  background-color: #800000 !important;
+  border-color: #800000 !important;
+  color: #fff !important;
+}
+.btn-primary:hover {
+  background-color: #a01b1b !important;
+  border-color: #a01b1b !important;
+}
+.btn-outline-primary {
+  color: #800000 !important;
+  border-color: #800000 !important;
+}
+.btn-outline-primary:hover {
+  background-color: #800000 !important;
+  color: #ffffff !important;
+}
+.badge-primary { background-color: #800000 !important; }
+.border-left-primary { border-left-color: #800000 !important; }

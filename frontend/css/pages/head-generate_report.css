@@ -1,0 +1,119 @@
+/* Natural page scroll — no viewport lock */
+html, body { height: auto; }
+#mainContentScroll { padding-bottom: 1rem; }
+
+/* Table + badges */
+.table td.text-center,
+.table th.text-center {
+  vertical-align: middle !important;
+}
+
+.badge {
+  font-weight: 600;
+}
+
+td[data-label="Details"] {
+  word-break: break-word;
+}
+
+/* Filters */
+#filterFormR .form-control,
+#filterFormU .form-control {
+  min-width: 160px;
+}
+
+@media (min-width: 576px) {
+  #filterFormR .input-group,
+  #filterFormU .input-group {
+    flex: 1 1 420px;
+  }
+}
+
+/* ✅ FIX: If modal HTML is inside an overflow-hidden container, prevent clipping */
+body.modal-open #wrapper,
+body.modal-open #content-wrapper,
+body.modal-open #content,
+body.modal-open #mainContentScroll {
+  overflow: visible !important;
+}
+
+/* ✅ FIX: Topbar below Bootstrap modal layers */
+.navbar.topbar,
+.topbar,
+.navbar {
+  position: relative;
+  z-index: 1020 !important; /* below modal-backdrop */
+}
+
+.topbar .dropdown-menu,
+.dropdown-menu {
+  z-index: 1021 !important;
+}
+
+/* ✅ Safety: modal/backdrop always above everything */
+.modal-backdrop { z-index: 1040 !important; }
+.modal          { z-index: 1050 !important; }
+
+/* Mobile card-style table for small screens */
+@media (max-width: 575.98px) {
+  .card .table {
+    font-size: .95rem;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tbody tr {
+    display: block;
+    margin-bottom: .75rem;
+    border: 1px solid #e3e6f0;
+    border-radius: .5rem;
+    overflow: hidden;
+  }
+
+  .table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .5rem .75rem !important;
+    border-top: none !important;
+  }
+
+  .table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #6c757d;
+    margin-right: .75rem;
+  }
+
+  .table tbody td.text-center {
+    justify-content: center;
+  }
+}
+
+/* Theme overrides */
+.text-primary { color: #800000 !important; }
+
+.nav-tabs .nav-link.active {
+  color: #800000;
+  background: transparent;
+  border-bottom: 3px solid #800000;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+
+.nav-tabs .nav-link {
+  color: #6c757d;
+  font-weight: 500;
+  border: none;
+}
+
+.nav-tabs .nav-link:hover:not(.active) {
+  color: #800000;
+  border-bottom: 3px solid rgba(128,0,0,0.3);
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
